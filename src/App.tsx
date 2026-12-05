@@ -75,6 +75,21 @@ const METRIC_OPTIONS: { key: PlotMetric; label: string }[] = [
 
 const PALETTE_OPTIONS: PaletteName[] = ['turbo', 'viridis', 'inferno', 'plasma', 'cividis'];
 
+function Credit() {
+  return (
+    <p className="mt-6 border-t border-grid-line pt-3 font-mono text-[10px] tracking-[0.12em] text-text-lo">
+      Built by{' '}
+      <a href="https://www.anshpathak.us/" className="text-text-mid hover:text-accent">
+        Ansh Pathak
+      </a>
+      {' · '}
+      <a href="https://www.anshpathak.us/projects/porkchop" className="hover:text-accent">
+        Project page on anshpathak.us
+      </a>
+    </p>
+  );
+}
+
 export default function App() {
   const [config, setConfig] = useState<MissionConfig>(initialConfig);
   const [metric, setMetric] = useState<PlotMetric>((URL_STATE?.metric as PlotMetric) ?? 'dv');
@@ -487,6 +502,7 @@ export default function App() {
             onPrograde={onPrograde}
             onMaxRevs={onMaxRevs}
           />
+          <Credit />
         </aside>
 
         {/* center: toolbar + plot + docked 3D */}
@@ -695,6 +711,7 @@ export default function App() {
             onCancelOptimize={tourOpt.cancel}
             onPreset={onTourPreset}
           />
+          <Credit />
         </aside>
 
         <main className="flex min-h-[420px] min-w-0 flex-1 flex-col p-2">
